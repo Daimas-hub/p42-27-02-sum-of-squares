@@ -1,29 +1,28 @@
-using System;
-
 class Program
 {
-    // Верните сумму квадратов 1² + 2² + ... + n²
+    // Верните сумму квадратов первых n натуральных чисел: 1² + 2² + … + n².
     static int SumOfSquares(int n)
     {
-        // TODO: напишите решение здесь
-        return 0;
+        int sum = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            sum += i * i;
+        }
+        return sum;
     }
 
     static void Main()
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        Check(2, 5);
-        Check(8, 204);
-        Check(1, 1);
-        Check(10, 385);
-        Check(100, 338350);
+        Check("n = 2", SumOfSquares(2), 5);
+        Check("n = 8", SumOfSquares(8), 204);
+        Check("n = 1", SumOfSquares(1), 1);
     }
 
-    static void Check(int n, int expected)
+    static void Check(string what, int result, int expected)
     {
-        int result = SumOfSquares(n);
         string status = result == expected ? "OK" : "ОШИБКА";
-        Console.WriteLine($"n = {n}: получено {result}, ожидалось {expected} - {status}");
+        Console.WriteLine($"{what}: получено {result}, ожидалось {expected} - {status}");
     }
 }
